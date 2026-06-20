@@ -1,45 +1,61 @@
 const express = require("express");
-const cors = require("cors");
-const path = require("path");
+const cors    = require("cors");
+const path    = require("path");
 require("dotenv").config({ path: path.join(__dirname, "config.env") });
 
-// Connect to DB
+// ── DB connection ───────────────────────────────────────────────────────────
 require("./db.cjs");
 
-const app = express();
+// ── Mongoose model ──────────────────────────────────────────────────────────
+const Note = require("./Note.cjs");
+
+const app  = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// ── Middleware ──────────────────────────────────────────────────────────────
 app.use(cors());
 app.use(express.json());
 
-// ── Routes ─────────────────────────────────────────────────────────────────
+// ── Routes ──────────────────────────────────────────────────────────────────
 
-// GET /api/notes  – placeholder (add Mongoose model later)
-app.get("/api/notes", (req, res) => {
-  res.json({ message: "Notes API is working!" });
+// GET  /api/notes  – fetch all notes (newest first)
+app.get("/api/notes", async (req, res) => {
+  try {
+    const notes = await Note.find().sort({ createdAt: -1 });
+    res.json(notes);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-// POST /api/notes  – placeholder
-app.post("/api/notes", (req, res) => {
+// POST /api/notes  – create a new note
+app.post("/api/notes", async (req, res) => {
   const { title, details } = req.body;
 
   if (!title || !details) {
     return res.status(400).json({ error: "Title and details are required." });
   }
 
-  // TODO: save to MongoDB using a Mongoose model
-  res.status(201).json({ message: "Note received", note: { title, details } });
+  try {
+    const note = await Note.create({ title, details });
+    res.status(201).json(note);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-// DELETE /api/notes/:id
-app.delete("/api/notes/:id", (req, res) => {
-  const { id } = req.params;
-  // TODO: delete from MongoDB using a Mongoose model
-  res.json({ message: `Note ${id} deleted (stub)` });
+// DELETE /api/notes/:id  – delete a note by its MongoDB _id
+app.delete("/api/notes/:id", async (req, res) => {
+  try {
+    const deleted = await Note.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ error: "Note not found." });
+    res.json({ message: "Note deleted successfully.", id: req.params.id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-// ── Start ──────────────────────────────────────────────────────────────────
+// ── Start ───────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
