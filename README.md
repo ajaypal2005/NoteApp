@@ -1,16 +1,108 @@
-# React + Vite
+# 📝 Note App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack Note Taking Application built using React.js, Node.js, Express.js, and MongoDB. This application allows users to create and manage notes with data stored securely in a MongoDB database.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Add new notes
+- View saved notes
+- Responsive user interface
+- MongoDB database integration
+- REST API communication
+- Full CRUD operations (Create, Read, Update, Delete)
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- React.js
+- CSS
 
-## Expanding the ESLint configuration
+### Backend
+- Node.js
+- Express.js
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Database
+- MongoDB
+- Mongoose
+
+## 📂 Project Structure
+
+```
+NoteApp/
+│
+├── client/          # React Frontend
+├── server/          # Node.js & Express Backend
+├── models/          # MongoDB Models
+├── routes/          # API Routes
+└── README.md
+```
+
+## ⚙️ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/ajaypal2005/NoteApp.git
+cd NoteApp
+```
+
+### Install Dependencies
+
+Frontend:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Backend:
+
+```bash
+cd server
+npm install
+npm start
+```
+
+### Environment Variables
+
+Create a `.env` file inside the server folder:
+
+```env
+ATLAS_URL=your_mongodb_connection_string
+PORT=5000
+```
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description |
+|----------|----------|----------|
+| GET | /notes | Get all notes |
+| POST | /notes | Create a note |
+| PUT | /notes/:id | Update a note |
+| DELETE | /notes/:id | Delete a note |
+
+## 📸 Screenshot
+
+Add your application screenshot here.
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained hands-on experience with:
+
+- React Component Development
+- State Management
+- REST API Development
+- Express.js Routing
+- MongoDB Database Operations
+- Full-Stack MERN Development
+
+## 👨‍💻 Author
+
+**Ajay Pal**
+
+GitHub: https://github.com/ajaypal2005
+
+## 📜 License
+
+This project is open-source and available under the MIT License.
