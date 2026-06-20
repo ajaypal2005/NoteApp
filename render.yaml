@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: noteapp-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server/server.cjs
+    envVars:
+      - key: ATLAS_URL
+        sync: false        # You will set this manually in the Render dashboard
+      - key: NODE_ENV
+        value: production
