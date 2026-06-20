@@ -1,6 +1,11 @@
 # 📝 Note App
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-brightgreen?style=for-the-badge&logo=vercel)](https://note-app-ajaypal.vercel.app)
+&nbsp;
+[![Backend](https://img.shields.io/badge/Backend-Render-blue?style=for-the-badge&logo=render)](https://noteapp-backend.onrender.com)
+
 A full-stack Note Taking Application built using React.js, Node.js, Express.js, and MongoDB. This application allows users to create and manage notes with data stored securely in a MongoDB database.
+
 
 ## 🚀 Features
 
@@ -86,7 +91,31 @@ PORT=5000
 
 Add your application screenshot here.
 
+## 🌐 Deployment
+
+This app is deployed using a split architecture:
+
+| Service | Platform | URL |
+|---------|----------|-----|
+| Frontend (React + Vite) | [Vercel](https://vercel.com) | https://note-app-ajaypal.vercel.app |
+| Backend (Express API) | [Render](https://render.com) | https://noteapp-backend.onrender.com |
+| Database | MongoDB Atlas | Cloud-hosted |
+
+### Environment Variables
+
+**Vercel (Frontend):**
+```env
+VITE_API_URL=https://your-render-url.onrender.com/api/notes
+```
+
+**Render (Backend):**
+```env
+ATLAS_URL=your_mongodb_atlas_connection_string
+FRONTEND_URL=https://your-app.vercel.app
+```
+
 ## 🎯 Learning Outcomes
+
 
 Through this project, I gained hands-on experience with:
 
